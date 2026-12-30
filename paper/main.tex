@@ -1,0 +1,390 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=2.1cm,top=1.8cm,bottom=2.0cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\NN}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\eps}{\varepsilon}
+\newcommand{\cS}{\mathcal S}\newcommand{\cD}{\mathcal D}\newcommand{\cE}{\mathcal E}\newcommand{\cJ}{\mathcal J}\newcommand{\cU}{\mathcal U}
+\newcommand{\cN}{\mathcal N}\newcommand{\cL}{\mathcal L}\newcommand{\cX}{\mathcal X}\newcommand{\cM}{\mathcal M}
+\newcommand{\fh}{\mathfrak h}\newcommand{\sm}{\mathsf m}\newcommand{\sB}{\mathsf B}\newcommand{\sn}{\mathsf n}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\half}{\tfrac12}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\norm}[1]{\lVert#1\rVert}\newcommand{\abs}[1]{\lvert#1\rvert}\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\emergencystretch=1.8em
+\title{\vspace{-8mm}Cutting off the Lorentzian constraint of loop quantum gravity\\by the lapse: no unitary limit at vertices of valence three}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 30 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+At a vertex with three edges the symmetric Lorentzian Hamiltonian constraint of loop quantum gravity, in its form of 1996, has infinitely many self-adjoint extensions: spins can become infinite in finite time, and the operator does not say how they return. Does a cut-off decide? We regulate the constraint by a lapse that is one up to total spin $R$ at the vertex and falls off like $s^{-k}$ beyond, in the order lapse, constraint, lapse. If all valences are at most three and $k\ge\frac58$, each regulated operator has exactly one unitary group. We prove that for $R\to\infty$ the resolvents then converge strongly along no sequence, at no non-real point; at fixed arcs with class angle near $1.6$ this holds from $k=\frac38$ on. In every weak limit of the unitary groups norm is missing at some positive and at some negative times. A lapse $(1+s)^{-k}$ that is not removed leaves infinitely many extensions for $-\frac18<k<\frac38$ and, if all valences are at most three, exactly one for $k\ge\frac58$; between, the question is open. We also show what the known symmetries leave: at such arcs both deficiency indices are infinite in every sector of the conserved charge and the cyclic relabelling, and continuum many extensions have all symmetries that we listed earlier. Other cut-offs can have unitary limits, and these depend on the cut-off. The proofs are by hand, but use computer-assisted steps of an earlier preprint. Neither text has been peer reviewed.
+\end{abstract}
+
+\section{Question and results}
+\subsection{The question}
+A symmetric operator generates a unitary group only after a self-adjoint extension has been chosen. In \cite{U} we proved that the symmetric Hamiltonian constraint of loop quantum gravity, in the form that Thiemann gave it in 1996 \cite{Q1,Q2}, has infinitely many extensions on the states of every graph that has gauge invariant states and a vertex of valence three with linearly independent tangents and non-zero lapse. The reason is a motion along which the spins grow like $\dot\jmath=\mathrm{const}\cdot j^{7/4}$ and become infinite after a finite time. Symmetries do not select one of them, and we wrote in the list of open questions: ``We do not know a physical principle that does, for example the constraint algebra or agreement with a semiclassical limit'' \cite[Section~11]{U}.
+
+A usual way out is a cut-off. One changes the operator at large spins such that it has exactly one dynamics, and then removes the change. For a constraint one natural cut-off is the lapse: let it be one up to the spin $R$ and let it fall off beyond. (Such a lapse depends on the state, so it is more than the smearing function of the constraint.) Then the motion slows down and never reaches infinity. Does the limit $R\to\infty$ select an extension? It does not: there is no limit that is a unitary dynamics, not even along a subsequence.
+
+\subsection{The operators}\label{secOps}
+We use the definitions of \cite[Section~2]{U}. $g_0$ is a finite graph with analytic edges in an oriented real analytic manifold $\Sigma$ of dimension three, $\cS(g_0)$ the span of the gauge invariant spin network functions on $g_0$ and the added arcs, with non-zero spin on all parts of $g_0$. At a vertex $v$ of valence three with linearly independent tangents let $h_1,h_2,h_3$ be the holonomies of the segments of the three edges next to $v$, numbered positively, $a_{ij}=a_{ji}^{-1}$ those of the arcs, one fixed arc for each pair, $J_i$ the $su(2)$ operators of the left rotations of $h_i$, $\alpha_{ij}=s_ia_{ij}s_j^{-1}$ the loops, and
+\begin{align}
+V&=\abs{(J_1\times J_2)\cdot J_3}^{1/2},\qquad H_v=\hat p\;i\,\eps^{ijk}\tr\{h_{\alpha_{ij}},h_k[h_k^{-1},V]\}\;\hat p,\qquad K=i[V,H_v],\label{H}\\
+T_v&=\hat p\;i\,\eps^{ijk}\tr\bigl(h_i[h_i^{-1},K]\;h_j[h_j^{-1},V]\;h_k[h_k^{-1},K]\bigr)\;\hat p,\label{T}
+\end{align}
+where $\hat p$ projects on non-zero spin on the three segments. This is the Euclidean part $H$ and the Lorentzian part $T$ of \cite{Q1,Q2} at $v$, with the volume of Ashtekar and Lewandowski \cite{AL}, up to real factors and with the three specifications of \cite{U}: one fixed arc for each pair of edges, the last factor of \cite[(3.5)]{Q2} read as a commutator, and triples of edges with dependent tangents left out. For real functions $N,M$ on $\Sigma$ and real $b,c$ the constraint is $b\,T[N]+c\,H^E[M]=\sum_vC_v$, $C_v=b\,N(v)T_v+c\,M(v)H_v$; it acts on $\cS(g_0)$.
+
+$T_v$ and $H_v$ do not differentiate with respect to the arcs. So one can first give the arcs fixed values $a$. The operators $T(a)$, $H(a)$ act on the space $P$ of the finite sums of functions $f(h_1,h_2,h_3)$ on $SU(2)^3$ with $(J_1+J_2+J_3)f=0$ and spins $j_i>0$. For given spins these functions form a space of finite dimension. The loops are $h_ia_{ij}h_j^{-1}$. Let
+\begin{equation}\label{s} s=j_1+j_2+j_3\end{equation}
+be the total spin at the vertex. On functions in $P$ it is an integer. The class angle $l\in[0,\pi]$ of the arcs is defined by $\cos l=\half\tr(a_{12}a_{23}a_{31})$. We use the symmetric representative
+\begin{equation}\label{sym} a_{12}=a_{23}=a_{31}=\tau_l:=e^{il\sigma_z/3},\qquad C=b\,T+c\,H\ \text{ at these arcs},\quad b\ne0,\ c\in\R .\end{equation}
+Other arcs with the same $l$ give a unitarily equivalent operator, by a map that keeps $P$ and the spins, see \eqref{cov}. Everything that we take from \cite{U} on the operator $C$ is proved there for
+\begin{equation}\label{I0}l\in I_0:=[1.6-10^{-9},\,1.6+10^{-9}] .\end{equation}
+For the constraint on a graph this is enough, since there the arcs are variables and $I_0$ has positive measure.
+
+\emph{The cut-off.} Let $k>0$, let $\omega$ be a smooth positive function on $[0,\infty)$ with $\omega=1$ on $[0,1]$ and $\omega(x)=x^{-k}$ for $x\ge2$, and
+\begin{equation}\label{CR}C_R=\omega(s/R)\;C\;\omega(s/R)\quad\text{on }P,\qquad R\ge1 .\end{equation}
+This is the constraint with a lapse that depends on the state through $s$: $N(v)$ is replaced by $N(v)\,\omega(s/R)^2$, in this fixed order of the factors. $C_R$ is symmetric. $C$ changes $s$ by at most a fixed number, so for each $f\in P$ we have $C_Rf=Cf$ as soon as $R$ is large.
+
+\emph{Symmetries at fixed arcs.} The following maps preserve $P$ and the function $s$, see Section~\ref{secSymm}: the rotations $h_i\mapsto h_ie^{i\varphi\sigma_z}$, generated by a charge $\hat q$ with integer eigenvalues $\sm$; the cyclic relabelling $\zeta$, with $\zeta^3=1$; both commute with $C$. The spaces
+\begin{equation}\label{sector}P^{(\sm,\chi)}=\{f\in P:\hat qf=\sm f,\ \zeta f=\chi f\},\qquad\sm\in\Z,\ \chi^3=1,\end{equation}
+are called sectors. An exchange $\varpi$ of two edges is unitary and complex conjugation $\Theta$ is antiunitary; both change the sign of $C$. So $\cJ=\Theta\varpi$ is antiunitary and commutes with $C$, and it maps every sector onto itself.
+
+\subsection{Results}
+\begin{theorem}\label{main} Let $k\ge\frac38$ and $b\ne0$, $c$ real.
+
+(a) Let $l\in I_0$, and for each $R$ let $\hat C_R$ be a self-adjoint extension of $C_R$ in the closure of $P$; such extensions exist, and for $k\ge\frac58$ there is exactly one. Then for no non-real number $z$ and no sequence $R_i\to\infty$ do the resolvents $(\hat C_{R_i}-z)^{-1}$ converge strongly. In particular no self-adjoint operator in this space is a limit of the $\hat C_{R_i}$ in the strong resolvent sense. The same holds in the closure of each sector $P^{(\sm,\chi)}$ for all self-adjoint extensions of the restriction of $C_R$ to $P^{(\sm,\chi)}$.
+
+(b) Let $k\ge\frac58$, let $g_0$ be a graph with $\cS(g_0)\ne\{0\}$ all of whose vertices have valence at most three, and let $b\,N(v)\ne0$ at one vertex $v$ with linearly independent tangents. Let
+\begin{equation}\label{AR}A_R=\sum_w\omega(s_w/R)\,\bigl(b\,N(w)T_w+c\,M(w)H_w\bigr)\,\omega(s_w/R)\quad\text{on }\cS(g_0),\end{equation}
+where $w$ runs over the vertices with independent tangents and $s_w$ is the total spin at $w$. Each $A_R$ is essentially self-adjoint. Its closures $\bar A_R$ have the property of (a): for no non-real $z$ and no sequence $R_i\to\infty$ do the operators $(\bar A_{R_i}-z)^{-1}$ converge strongly.\end{theorem}
+
+\begin{corollary}\label{groups} Let $\hat C_R$ be the operators of Theorem~\ref{main}(a) or $\bar A_R$ those of (b), in the Hilbert space $\fh$, and $U_R(t)=\exp(it\hat C_R)$ or $\exp(it\bar A_R)$.
+
+(a) Every sequence $R_i\to\infty$ has a subsequence along which $U_{R_i}(t)$ converges weakly for all real $t$. The limits $G(t)$ are contractions with $G(0)=1$ and $G(-t)=G(t)^*$, weakly continuous in $t$.
+
+(b) For every such limit the set of the $t>0$ for which $G(t)$ is not isometric has positive measure, and so has the set of the $t<0$ with this property. So $G$ is not a unitary group.
+
+(c) At fixed arcs the missing norm goes to infinite spin. If $\norm{G(t)f}<\norm f$, then for every $S$ the norm squared of the part of $U_{R_i}(t)f$ with total spin $s>S$ has a limit, and it is at least $\norm f^2-\norm{G(t)f}^2>0$.
+
+(d) $G(t)=\Pi\,U(t)|_{\fh}$ for a unitary group $U(t)$ in a larger Hilbert space, with the projection $\Pi$ onto $\fh$. The generator of $U$ extends $C$, or $b\,T[N]+c\,H^E[M]$ in the case of (b).\end{corollary}
+We do not know whether the weak limit depends on the subsequence and whether $G(t)$, $t\ge0$, is a semigroup, nor for which states and at which times norm is lost. In a solvable model with the same growth all of it is lost after a finite time (Section~\ref{secModel}).
+
+\begin{theorem}\label{weights} (a) Let $-\frac18<k<\frac38$. For $l\in I_0$, $b\ne0$ and real $c$ both deficiency indices of $(1+s)^{-k}\,C\,(1+s)^{-k}$ on $P^{(\sm,\chi)}$ are infinite, for every integer $\sm$ and every cube root of unity $\chi$. If $g_0$ is a graph with $\cS(g_0)\ne\{0\}$ and a vertex $v$ of valence three with linearly independent tangents and $b\,N(v)\ne0$, then both indices of
+\[(1+s_v)^{-k}\bigl(b\,N(v)T_v+c\,M(v)H_v\bigr)(1+s_v)^{-k}+A'\]
+on $\cS(g_0)$ are infinite, where $A'$ is any symmetric operator that maps $\cS(g_0)$ into itself and acts on the variables of the other vertices only.
+
+(b) \cite[Theorem~15(a)]{L} If all vertices have valence at most three and every vertex with independent tangents has the weight $(1+s_w)^{-k}$ with $k\ge\frac58$ on both sides, the sum over the vertices is essentially self-adjoint. For $\frac38\le k<\frac58$ the question is open.\end{theorem}
+So a lapse that falls slowly with the spins does not help: up to an effective lapse of nearly $s^{-3/4}$ the choice remains, from $s^{-5/4}$ on it is gone, and we do not know what happens between. The lower end $-\frac18$ is an end of our method. In the model of Section~\ref{secModel} nothing happens there.
+
+The remaining theorems say how much freedom the known symmetries leave.
+\begin{theorem}\label{sectors} Let $l\in I_0$. For every integer $\sm$ and every cube root of unity $\chi$ both deficiency indices of $C$ on $P^{(\sm,\chi)}$ are infinite.\end{theorem}
+\begin{theorem}\label{count} Let $0<l<\pi$, and let $d(\sm,\chi)$ be the deficiency index $n_+$ of $C$ on $P^{(\sm,\chi)}$; it is equal to $n_-$, and to $d(-\sm,\bar\chi)$. There are self-adjoint extensions of $C$ in the closure of $P$ that have all of the symmetries $e^{i\vartheta\hat q}$, $\zeta$, $\varpi$ and $\Theta$. Their number is one if all $d(\sm,\chi)$ are zero, two if $d(0,1)=1$ and all other $d(\sm,\chi)$ are zero, and otherwise the cardinality of the continuum. For $l\in I_0$ it is the cardinality of the continuum.\end{theorem}
+This number was listed as not treated in \cite[Section~11]{U}. In \cite[Section~14]{U} we considered a vertex $v$ of valence three with independent tangents, the operator $C_v=b\,T_v+c\,H_v$ on the space $D_v$ of the polynomials in the three holonomies $h_i$ and the three arcs that are invariant under rotations at $v$ and have $j_i\ne0$, and two lists of symmetries. List (i) contains the gauge transformations at the other ends of the segments, all relabellings $\pi_p$ of the three edges, $\Theta$, and multiplication by functions of $\cos l$ of modulus one. List (ii) contains the gauge transformations, one exchange $S_v$ of two edges carried out with the arcs, $\Theta$, and the same multiplications. We proved that each list leaves continuum many extensions, and wrote: ``We do not know whether there is an extension with all symmetries of both lists''.
+\begin{theorem}\label{both} There are continuum many self-adjoint extensions of $C_v$ in the closure of $D_v$ that have all symmetries of both lists, for all three exchanges $S_v$. More exactly: the extensions that commute with multiplication by all bounded measurable functions of the arcs and have the symmetries of list (i) correspond one to one to the measurable families $l\mapsto\hat C^{(l)}$, $0<l<\pi$, of extensions as in Theorem~\ref{count}, up to sets of $l$ of measure zero, and each of them has the symmetries of list (ii) too. For $c=0$ the change of sign of the arcs may be added.\end{theorem}
+On graphs whose vertices with independent tangents all have valence three, extensions with the symmetries of list (i) give commuting unitary groups with $U(N)U(M)=U(N+M)$, by \cite[Theorem~27(c)]{U}. So the wish that the constraints at different points commute does not select one of them either.
+
+\subsection{What follows, and what does not}\label{secMean}
+\emph{What follows}, for the operator of Section~\ref{secOps}. (1) The unitary group that the constraint is to generate, for example for group averaging, needs an additional rule for what comes back from infinite spin. Gauge invariance, relabellings, exchanges, complex conjugation and the conserved charge together do not fix the rule, not even at one class angle and for one charge. (2) A lapse that falls off fast enough with the spins changes the answer. A proof of uniqueness for a constraint with such a weight says nothing about the lapse one. (3) Taking the weight away again does not give the missing rule. In the limit $R\to\infty$ norm is missing at some times, and at fixed arcs it is found at spins that grow without bound. If a unitary dynamics is wanted, something has to be put in.
+
+\emph{What does not follow.}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item Not that loop quantum gravity has no unitary dynamics. Unitary groups that belong to the constraint exist \cite{L,U}, and there are many.
+\item Not that every cut-off fails. The word lapse cannot be left out of the statement: by Proposition~\ref{other} every extension is a limit of operators of finite rank that agree with $C$ up to the spin $R$. Which one is reached depends on the cut-off.
+\item Nothing about other orders of the factors in \eqref{CR}. (A lapse that is only a function on $\Sigma$ cannot regulate the spins at a vertex.)
+\item Nothing about other forms of the Lorentzian part, built from curvature \cite{AAL,ALM} or from fluxes \cite{ZLM}, about changed volumes, about loops along the edges of a graph that is kept, or about operators in models in which matter serves as a clock.
+\item Nothing about states that are averaged over diffeomorphisms, about solutions of the constraint, observables, or the semiclassical limit. The parameter $t$ in $\exp(it\hat C)$ is not physical time.
+\item Nothing about vertices with four or more edges in Theorem~\ref{main}. On gauge invariant states the volume at a vertex of valence three is zero, and one may regard such vertices as degenerate. What grows without bound are the areas of small surfaces across the three edges.
+\end{itemize}
+
+\subsection{Why it is true}\label{secWhy}
+Consider a particle on a half line with velocity $\dot\jmath=j^{7/4}$. It needs the finite time $\int^\infty j^{-7/4}dj$ to reach infinity. With the lapse $\omega(j/R)^2$ the velocity is $\omega^2j^{7/4}$, and the time that it spends beyond $R$ is
+\[\int_R^\infty\omega(j/R)^{-2}\,j^{-7/4}\,dj ,\]
+which is infinite exactly for $k\ge\frac38$. So for every $R$ the motion is complete, and nothing has to be added. But the particle still passes the spin $R$ at a time that has a finite limit for $R\to\infty$, and what has passed does not return: the lapse makes the particle slow, it does not turn it around. In the limit the particle is gone. A regulator that turns the motion around, such as a wall, can have a limit that is unitary, and the limit remembers the wall.
+
+In the proof the particle does not appear. We take the square integrable vectors $\psi$ of \cite{U} with a constant stream of probability to infinite spin and show that in the limit the self-adjointness of $\hat C_R$ forces the stream to vanish. The test vectors are $\omega(s/R)^{-1}$ times a cut-off copy of $\psi$. In $C_R=\omega C\omega$ the factor $\omega^{-1}$ cancels exactly. The price is the size of the test vectors: their norm squared beyond $R$ is the travel time up to the point where they are cut off. If the whole travel time is infinite, the cut can be placed where it has a value $\Lambda$ that grows as slowly as one likes. So the hypotheses that do the work are the order of the factors, $k\ge\frac38$, and the vectors of \cite{U}.
+
+\subsection{Earlier work}\label{secPrior}
+\emph{The constraint.} The operators are due to Thiemann \cite{Q1,Q2}. For the Euclidean part it is noted there that the argument for extensions ``proves only existence, not uniqueness'' \cite[Section~3.2.2]{Q2}. Zhang, Lewandowski and Ma \cite{ZLM} proved essential self-adjointness of another operator, without volume, on states with one vertex of valence two. Lewandowski and Sahlmann \cite{LS} and Assanioussi, Lewandowski and M\"akinen \cite{ALM} studied symmetric constraints of another form; the relation of these works to the extensions is described in \cite[Section~1.5]{U}. Varadarajan \cite{Var} studies another question, how the action of constraints propagates, in a model. The extensions, the vectors that we use and a part of the statements on symmetries are in our preprints \cite{L,U}, and valence four, class $(2,2)$, in \cite{V4}.
+
+\emph{Limits of regulated operators.} Closest to Theorem~\ref{main} is the work of Fischer, Burgarth and Lonigro \cite{FBL} on Jacobi operators with a diagonal that is multiplied by a coupling $\lambda$. For $\lambda>0$ the operator is self-adjoint, at $\lambda=0$ it has a one-parameter family of extensions. They prove ``that for every sequence $\lambda_j\to0$ one can extract a subsequence along which the corresponding Jacobi operators converge to some self-adjoint extension of the limiting operator; conversely, every such extension can be obtained in this way''. The outcome for the lapse is the opposite one: no subsequence converges. As we understand it, the regulators act in opposite ways. A large diagonal turns the motion around at a large distance, and the phase that it gives depends on $\lambda$; a lapse only slows it down. Ashhab, Fischer, Lonigro, Braak and Burgarth \cite{AFLBB} show for generalized squeezing that truncations of even and of odd dimension ``correspond to two well-defined, distinct unitary evolutions''. So it is known in quantum optics that a cut-off can decide between extensions, and that the decision depends on it. For a particle in a box Fischer, Burgarth and Lonigro \cite{FBL2} find that truncations lead to one distinguished extension, that of Friedrichs.
+
+An older example must be named here, a particle in an attractive potential $1/r^2$. Next to the self-adjoint extensions there is ``the alternative unique solution, displaying absorption, found by Nelson'' \cite{Nel}, and Radin \cite{Rad} clarified its relation to them by a ``sum over all possible self-adjoint extensions''. We quote both after Bawin and Coon \cite{BC}, who average the scattering matrix over all extensions in the same way; we have not seen \cite{Nel,Rad} themselves. Proposition~\ref{model}(c) below has the same pattern.
+
+\emph{Clocks and lapse in cosmology.} That basic properties of the quantum evolution depend on the choice of a time variable is known in quantum cosmology. Gielen and Men\'endez-Pidal \cite{GMP} compare two versions of one model under the title ``Singularity resolution depends on the clock''; an older paper on singularities in quantum cosmology is that of Gotay and Demaret \cite{GD}. (Of \cite{GD} we know only the title, of \cite{FBL,AFLBB,FBL2,GMP} the abstracts, of \cite{FBL} also the introduction.) In loop quantum cosmology extensions that are not unique were found by Kami\'nski and Paw\l owski \cite{KP} and others, see \cite{U}.
+
+\emph{The mathematics.} The proof of Theorem~\ref{main} uses von Neumann's theory of extensions and a cut-off in the travel time, as it is usual in proofs of essential self-adjointness of Jacobi matrices. References for extensions with symmetries are in \cite[Section~1.5]{U}.
+
+\emph{The search and its gaps.} On 30 December 2026 we made about thirty requests, all read by title, with filters of words: INSPIRE (papers of Thiemann, Varadarajan, Lewandowski and Assanioussi; the 150 latest works that cite \cite{Q2}, \cite{FBL} or \cite{AFLBB}; titles on the inverse square potential, and on lapse or clocks with unitarity), the arXiv lists of the last week in gr-qc, math-ph and math.SP, DataCite (self-adjoint since August, loop quantum gravity since 1 December), and the repository \emph{physics-commons} on GitHub, where the search in files returns nothing for any word. Later on the same day we added: the arXiv lists of gr-qc and math-ph from 23 to 30 December; the papers in INSPIRE since 1 December of the authors named and of Dapor, Liegener and Zhang; the 22 works that cite \cite{FBL}, \cite{AFLBB} or the paper arXiv:2508.09044 of the same authors; and in \emph{physics-commons} the titles of the issues and pull requests found with loop quantum gravity, Hamiltonian constraint, self-adjoint extension and deficiency indices, at most fourteen for each (as a test, the word gravity gives 516). We have not found a statement on a lapse cut-off for a constraint of loop quantum gravity, on the indices in the sectors, or on Theorem~\ref{both}. We did not search HAL, Semantic Scholar, theses, other GitHub repositories or, beyond \cite{BC}, the literature on the inverse square potential. We make no claim of priority. The abstract mechanism of Section~\ref{secLemma} may well be known.
+
+\section{What is used from the earlier preprints}\label{secUsed}
+Everything below that concerns the constraint itself comes from \cite{U}, version 2.2, and \cite{L}, version 3.3, both public. We list what we use. Quotation marks mean that the text is copied.
+
+\emph{(F1) Size.} $C$ maps $P$ into itself, is symmetric, and changes each spin by at most a fixed number $r_0$. By \cite[Theorem~13]{L} and its proof, where the bound is shown uniformly in the arcs, $\norm{Cf}\le c_0(1+s)^{9/4}\norm f$ for $f\in P$ with given spins, with a constant $c_0$. (For $H$ a smaller power is trivial.)
+
+\emph{(F2) Coordinates.} $j=j_1+j_2$ and $N=j_1+j_2-j_3\in\{0,1,2,\dots\}$, $N\le2\min(j_1,j_2)\le j$. (This $N$ is not the lapse.) So $s=2j-N$, and
+\begin{equation}\label{sj}j\le s\le2j .\end{equation}
+An orthonormal basis of $P$ is labelled by $j_1,j_2,N$ and $n=(n_1,n_2,n_3)$, $0\le n_i\le2j_i$ \cite[(11)]{U}. The \emph{slice} of a vector at $j$ is its part with this value of $j_1+j_2$, and $\norm\psi_j$ is the norm of the slice.
+
+\emph{(F3) Packets} \cite[Section~3.3, Lemma~4]{U}. $S^m$ is a space of smooth functions $\phi$ of $j\in[1,\infty)$ with values in the Schwartz space of a variable $q$ and of the labels $N,n$, such that all $(j\partial_j)^i\phi$ are $O(j^m)$ in this space, and which vanish for $j<j_*$. A linear map $\cE$ turns $\phi\in S^m$ into a vector with slices of norm $\norm{\cE\phi}_j\le C j^m$; it is local in $j$, and so is every differential operator in $j$ and $q$ with coefficients that act on the labels. For $\phi\in S^m$
+\[C\,\cE\phi=\cE\,\mathsf C\phi+O(j^{-\infty}),\qquad\mathsf C:S^m\to S^{m+15/4}.\]
+
+\emph{(F4) The normal form} \cite[Proposition~11 and the text before it]{U}. There are differential operators $\cU,\cU^\sharp$ of this kind that map every $S^m$ into itself, with $\cU\cU^\sharp-1:S^m\to S^{m-3/2}$, such that on packets $\mathsf C'=\cU^\sharp\mathsf C\,\cU$ is
+\begin{equation}\label{Cp}\mathsf C'=j^{7/4}g_0\cL+j^{5/4}g_1\cL+j^{3/4}T'_6+\mathcal R,\qquad\mathcal R:S^m\to S^{m+1/4}.\end{equation}
+Here $g_0\ne0$ is a number, $g_1$ is a linear form in $q$ and $-i\partial_q$, and $\cL$ is a matrix in the labels. The derivative $\tau=-ij\partial_j$ does not occur in the first two terms. In $T'_6$ it occurs only in the term $B_0\tau$ with a matrix $B_0$ of finite width in the labels, whose entries grow at most like a power of them. Also $\mathsf C\,\cU:S^m\to S^{m+7/4}$, and $\mathsf C\,\cU=\cU\mathsf C'+(1-\cU\cU^\sharp)\mathsf C\,\cU$. All these maps are continuous: bounded families are mapped to bounded families, in the sense of the seminorms of $S^m$. In \cite[proof of Theorem~15, Step~3]{U} this is used in the same way.
+
+\emph{(F5) The vectors} \cite[Proposition~13, Theorem~15 and its proof]{U}. For $\sn\in\NN^3$ there are $\phi_\sn\in S^{-7/8}$ with $\mathsf C'\phi_\sn\in S^{-5/8}$ up to a function with compact support in $j$, such that $\psi_\sn=\cE\,\cU\phi_\sn$ and $C\psi_\sn$, ``computed on each spin component, are square integrable'', with $\norm{\psi_\sn}_j\le Cj^{-7/8}$ and $\norm{C\psi_\sn}_j\le Cj^{-5/8}$. So $\psi_\sn\in D(C^*)$ and $C^*\psi_\sn=C\psi_\sn$. For the boundary form
+\[\sB(\psi,\psi')=\ip\psi{C^*\psi'}-\ip{C^*\psi}{\psi'}\qquad(\psi,\psi'\in D(C^*))\]
+we have $\sB(\psi_\sn,\psi_{\sn'})=i\kappa\,\delta_{\sn\sn'}$ with a real number $\kappa\ne0$. The vector $\psi_\sn$ has the charge $-31+\sn_+-\sn_-$, where $\sn_+$ and $\sn_-$ are two of the three components of $\sn$, and ``every integer $\sm$ occurs for infinitely many $\sn$'' of $\NN^3$. This is proved for $l\in I_0$, and it contains the computer-assisted steps, Propositions~7 and~9 of \cite{U}. The packet $\psi_\sn$ is concentrated at $j_1=x_0j+O(j^{1/2})$ with a number $x_0\in(0,1)$ and at bounded $N$: for every $\epsilon>0$ the part with $\abs{j_1-x_0j}+N>\epsilon j$ has slices of norm $O(j^{-K})$ for all $K$.
+
+\emph{(F6)} \cite[Lemma~14]{U} If $-i\sB(\psi,\psi)>0$ for all $\psi\ne0$ in a subspace of infinite dimension of $D(C^*)$, then $n_+=\infty$; if $-i\sB(\psi,\psi)<0$ there, then $n_-=\infty$. This holds for every symmetric operator.
+
+\emph{(F7) From fixed arcs to the graph} \cite[Section~9.1]{U}. Let $v$ be a vertex as in Theorem~\ref{main}(b). The states decompose as $\cS(g_0)=\bigoplus_{\mathbf k}\cX_{\mathbf k}\otimes\cM_{\mathbf k}$ over the spins $\mathbf k=(k_1,k_2,k_3)$ behind the segments. $\cX_{\mathbf k}$ consists of polynomials $F(h,a)$ in the segments and arcs at $v$ with values in the representation $V_{\mathbf k}$ of $SU(2)^3$ and with $F(hu,u^{-1}au)=u^{-1}F(h,a)$; the operators at $v$ act on $\cX_{\mathbf k}$, those at other vertices on $\cM_{\mathbf k}$. $F$ is determined by the functions $F_l(h)=F(h,a)$ at the arcs \eqref{sym}, and $\norm F^2=\int_0^\pi\frac2\pi\sin^2l\,\norm{F_l}^2dl$. For $0<l<\pi$ the $F_l$, $F\in\cX_{\mathbf k}$, are exactly the $f\in P\otimes V_{\mathbf k}$ with $f(ht)=t^{-1}f(h)$ for $t=(e^{i\varphi\sigma_z},e^{i\varphi\sigma_z},e^{i\varphi\sigma_z})$ \cite[Lemma~16]{U}; call this space $\cX_{\mathbf k,l}$. If $\cX_{\mathbf k}\ne0$, the weight zero occurs in $V_{\mathbf k}$. (In \cite{U} the arcs are $a_{12}=a_{31}=1$, $a_{23}=e^{il\sigma_z}$. The translations $h_2\mapsto h_2\tau_l^{-1}$, $h_3\mapsto h_3\tau_l$ lead to \eqref{sym}; they keep $P$, the spins and the charge.)
+
+\emph{(F8) Symmetries.} ``Let $p$ reverse $v$. Then $S$ is unitary and maps $\cS(g_0)$ onto itself. It commutes with the gauge transformations, with complex conjugation'', and with the operators at the other vertices, ``and $ST_vS^{-1}=-T_v$, $SH_vS^{-1}=-H_v$. If $p^2=1$, then $S^2=1$'' \cite[Theorem~A]{L}. Here $S$ is the exchange \eqref{exch} below, and at valence three every transposition $p$ reverses $v$. Complex conjugation satisfies $\Theta T_v\Theta=-T_v$, $\Theta H_v\Theta=-H_v$ \cite[Lemma~5]{L}.
+
+\section{Three lemmas on limits}\label{secLemma}
+This section is general operator theory. $\fh$ is a separable Hilbert space, $\cD$ a dense subspace, $A$ a symmetric operator on $\cD$, $\sB$ its boundary form as in (F5). $R$ runs through a set of numbers $\ge1$ that is not bounded. For each $R$ let $A_R$ be a symmetric operator on $\cD$ and $\hat A_R$ a self-adjoint extension of it. We suppose
+\begin{equation}\label{agree}\text{for each }f\in\cD\text{ there is }R(f)\text{ with }A_Rf=Af\text{ for }R\ge R(f).\end{equation}
+Let $\Pi_R$ be orthogonal projections with $\Pi_R\to1$ strongly.
+
+\emph{Property (E).} We say that $\Psi\in D(A^*)$ has the property (E) if there are numbers $C_0$, $R_0$ and $\eps_R\to0$ such that for all $R\ge R_0$ and $1\le \Lambda\le R$ there is a vector $v\in\cD$ with
+\begin{align}
+&\Pi_Rv=\Pi_R\Psi,\qquad\norm{(1-\Pi_R)v}^2\le C_0\Lambda,\label{E1}\\
+&A_Rv=A^*\Psi+e_1+e_2,\qquad\norm{e_1}^2\le C_0\Bigl(\eps_R+\frac1\Lambda\Bigr),\quad e_2=(1-\Pi_R)e_2,\quad\norm{e_2}^2\le C_0\Lambda.\label{E2}
+\end{align}
+The norm of $v$ may grow with $\Lambda$, but $A_Rv$ is close to $A^*\Psi$, up to a part $e_2$ that lies far out. If $X$ is a unitary or antiunitary map with $X\cD=\cD$ that commutes with $A$, with all $A_R$ and with all $\Pi_R$, then $X\Psi$ has the property (E) with the vectors $Xv$.
+
+\begin{lemma}\label{test} Let $\Psi$ have the property (E). Let $R_i\to\infty$ and $u_i\in D(\hat A_{R_i})$, with $u_i\to u$ and $\hat A_{R_i}u_i\to w$ in norm. Then $\ip\Psi w=\ip{A^*\Psi}u$.\end{lemma}
+\begin{proof} We write $R$ for $R_i$. The number $\delta_R=\norm{(1-\Pi_R)\hat A_Ru_i}+\norm{(1-\Pi_R)u_i}$ goes to zero, because $\Pi_R\to1$ strongly and the two sequences converge in norm. Put $\Lambda=\min\{R,1/\delta_R\}$ ($\Lambda=R$ if $\delta_R=0$). Then $\Lambda\to\infty$ and $\Lambda\delta_R^2\le\delta_R\to0$. Take the vector $v$ of (E) for $R$ and this $\Lambda$. It lies in $\cD$, and $\hat A_R$ is self-adjoint and extends $A_R$, so
+\[0=\ip v{\hat A_Ru_i}-\ip{A_Rv}{u_i} .\]
+The first term is $\ip{\Pi_R\Psi}{\hat A_Ru_i}+\ip{(1-\Pi_R)v}{(1-\Pi_R)\hat A_Ru_i}$. Its first part converges to $\ip\Psi w$, its second part is at most $(C_0\Lambda)^{1/2}\delta_R\to0$. The second term is $\ip{A^*\Psi}{u_i}+\ip{e_1}{u_i}+\ip{e_2}{(1-\Pi_R)u_i}$. Here the first part converges to $\ip{A^*\Psi}u$, the second is at most $(C_0(\eps_R+1/\Lambda))^{1/2}\norm{u_i}\to0$, and the third at most $(C_0\Lambda)^{1/2}\delta_R\to0$.\end{proof}
+
+\begin{lemma}\label{nolimit} Suppose that there are vectors $\Psi_+,\Psi_-\in D(A^*)$ with the property (E) and with $-i\sB(\Psi_+,\Psi_+)>0>-i\sB(\Psi_-,\Psi_-)$. Then for no non-real $z$ and no sequence $R_i\to\infty$ do the resolvents $(\hat A_{R_i}-z)^{-1}$ converge strongly.\end{lemma}
+\begin{proof} Suppose that they converge strongly to $S$, for one non-real $z$. Let $f\in\fh$ and $u_i=(\hat A_{R_i}-z)^{-1}f$. Then
+\begin{equation}\label{conv}u_i\to u=Sf,\qquad\hat A_{R_i}u_i=f+zu_i\to f+zu\qquad\text{in norm}.\end{equation}
+
+\emph{$S$ is injective.} Let $Sf=0$, that is, $u_i\to0$. For $g\in\cD$ and large $i$ we have $\ip{Ag}{u_i}=\ip{A_{R_i}g}{u_i}=\ip g{\hat A_{R_i}u_i}\to\ip gf$, and the left side goes to zero. So $f$ is orthogonal to $\cD$, and $f=0$.
+
+\emph{The operator $D=S^{-1}+z$} on the range of $S$ maps $u=Sf$ to $f+zu$. It is closed, because $S$ is bounded and injective. It extends $A$: for $f\in\cD$ and large $i$ $(\hat A_{R_i}-z)^{-1}(A-z)f=f$, so $S(A-z)f=f$ and $Df=(A-z)f+zf=Af$. In particular it is densely defined. It is symmetric, since by \eqref{conv} $\ip u{Du}=\lim\ip{u_i}{\hat A_{R_i}u_i}$ is real for $u=Sf$. And $D-z$ maps its domain onto $\fh$. So $\ker(D^*-\bar z)=\{0\}$, and von Neumann's formula for a closed symmetric operator gives $D(D^*)=D(D)+\ker(D^*-z)$. For $\Psi=\Psi_0+\eta$ in this decomposition
+\begin{equation}\label{sign}\ip\Psi{D^*\Psi}-\ip{D^*\Psi}\Psi=\ip\eta{z\eta}-\ip{z\eta}\eta=2i\,\im z\,\norm\eta^2,\end{equation}
+because terms with $\Psi_0\in D(D)$ cancel. So $-i$ times the left side has the sign of $\im z$, or is zero, for all $\Psi\in D(D^*)$.
+
+\emph{Contradiction.} Let $\Psi$ be $\Psi_+$ or $\Psi_-$. By \eqref{conv} and Lemma~\ref{test} $\ip\Psi{Du}=\ip{A^*\Psi}u$ for all $u\in D(D)$. So $\Psi\in D(D^*)$ and $D^*\Psi=A^*\Psi$, and the left side of \eqref{sign} is $\sB(\Psi,\Psi)$. For one of the two vectors $-i\sB(\Psi,\Psi)$ has the sign opposite to that of $\im z$.\end{proof}
+One vector with $\sB(\Psi,\Psi)\ne0$ is enough to exclude a self-adjoint limit $D$, since then $\Psi\in D(D^*)=D(D)$ makes the left side of \eqref{sign} zero. The second vector excludes limits that are only maximal symmetric. Such an operator would generate a semigroup of isometries, as for a particle that only comes in from infinity.
+
+\begin{lemma}\label{weak} Suppose \eqref{agree}, and let $U_R(t)=\exp(it\hat A_R)$.
+
+(a) Every sequence $R_i\to\infty$ has a subsequence along which $U_{R_i}(t)$ converges weakly for all $t\in\R$. The limits $G(t)$ are contractions, $G(0)=1$, $G(-t)=G(t)^*$, and $t\mapsto G(t)$ is weakly continuous.
+
+(b) If for no non-real $z$ and no sequence $(\hat A_{R_i}-z)^{-1}$ converges strongly, then for every such $G$ the sets of the $t>0$ and of the $t<0$ for which $G(t)$ is not isometric have positive measure.
+
+(c) For every such $G$ there are a Hilbert space $\tilde\fh\supset\fh$ and a strongly continuous unitary group $U(t)$ in it with $G(t)=\Pi U(t)|_\fh$, where $\Pi$ is the projection onto $\fh$, and the generator $\tilde A$ of $U(t)=\exp(it\tilde A)$ extends $A$.\end{lemma}
+\begin{proof} (a) For $f\in\cD$ and $R\ge R(f)$ we have $\norm{U_R(t)f-U_R(t')f}\le\abs{t-t'}\,\norm{Af}$. A diagonal sequence converges weakly for all rational $t$ on a countable dense set of vectors in $\cD$, and by this estimate and $\norm{U_R(t)}=1$ for all $t$ and all vectors. The other statements are clear.
+
+(b) $t\mapsto\norm{G(t)f}$ is lower semicontinuous, so the set of the $t$ at which $G(t)$ is not isometric is measurable: it is the union of the sets $\{t:\norm{G(t)f}<\norm f\}$ over a countable dense set of $f$. Suppose that $\norm{G(t)f}=\norm f$ for almost all $t>0$ and all $f$. For these $t$ weak convergence of $U_{R_i}(t)f$ to a vector of the same norm is convergence in norm. By dominated convergence $\int_0^\infty e^{-t}U_{R_i}(t)f\,dt=i(\hat A_{R_i}+i)^{-1}f$ converges in norm for all $f$, against the assumption for $z=-i$. For $t<0$ one uses $\int_0^\infty e^{-t}U_{R_i}(-t)f\,dt=-i(\hat A_{R_i}-i)^{-1}f$.
+
+(c) This is the construction of Naimark. On the functions $F:\R\to\fh$ that are zero except at finitely many points put $\ip F{F'}=\sum_{t,t'}\ip{F(t)}{G(t'-t)F'(t')}$. Then $\ip FF=\lim_i\norm{\sum_tU_{R_i}(t)F(t)}^2\ge0$. Let $\tilde\fh$ be the completion of the quotient by the vectors of length zero. $f\in\fh$ is identified with the function that is $f$ at $t=0$ and zero elsewhere; this is isometric, since $G(0)=1$. The translations $U(\tau)$, $(U(\tau)F)(t)=F(t-\tau)$, are unitary, form a group, are strongly continuous because $G$ is weakly continuous, and $\ip g{U(\tau)f}=\ip g{G(\tau)f}$ for $f,g\in\fh$. Let $f\in\cD$ and $t\ne0$. By the estimate in (a) $\norm{(U(t)-1)f}^2=2\norm f^2-2\operatorname{Re}\ip f{G(t)f}=\lim_i\norm{(U_{R_i}(t)-1)f}^2\le t^2\norm{Af}^2$. For $g\in\fh$ and large $i$ we have $\ip g{U_{R_i}(t)f}=\ip gf+i\int_0^t\ip g{U_{R_i}(t')Af}\,dt'$, so $\ip g{(U(t)-1)f}=i\int_0^t\ip g{G(t')Af}\,dt'$, and with $g=Af$ we get $\ip{Af}{(it)^{-1}(U(t)-1)f}\to\norm{Af}^2$ for $t\to0$. Hence
+\[\limsup_{t\to0}\Bigl\lVert\frac{U(t)-1}{it}f-Af\Bigr\rVert^2\le\norm{Af}^2-2\norm{Af}^2+\norm{Af}^2=0 ,\]
+that is, $f\in D(\tilde A)$ and $\tilde Af=Af$.\end{proof}
+
+\section{Proof of Theorem~\ref{main} and Corollary~\ref{groups}}\label{secProof}
+\subsection{Fixed arcs}\label{secFixed}
+Let $l\in I_0$. Dividing by $b$ we may take $b=1$. $\cD=P$, $A=C$, $A_R=C_R$, and $\Pi_R$ is the projection on the states with $s\le R$.
+
+\begin{lemma}\label{esa} If $k\ge\frac58$, then $C_R$ is essentially self-adjoint on $P$, for every $R$ and for arbitrary fixed arcs. For every $k>0$ and the arcs \eqref{sym} it has self-adjoint extensions, also on each sector.\end{lemma}
+\begin{proof} The second statement holds because $\cJ$ is antiunitary, commutes with $C$ and with $s$, so with $C_R$, and maps each sector onto itself (Section~\ref{secSymm}). On the graph the first one is a case of \cite[Theorem~15(a)]{L}; at fixed arcs it is short. $C$ changes $s$ by at most $r=3r_0$ and connects each triple of spins with a bounded number of others. So by (F1) the parts of $C_R$ between the spins $s$ and $s'$ have norm at most $C'(1+s)^{9/4-2k}\le C'(1+s)$, with a constant $C'$ that depends on $R$. Let $\nu\ge2$, and let $\eta(s)=1$ for $s\le\nu$, $\eta(s)=0$ for $s\ge\nu^2$ and $\eta(s)=2-\ln s/\ln\nu$ between. Then $\abs{\eta(s)-\eta(s')}\le C''(s\ln\nu)^{-1}$ for $\abs{s-s'}\le r$, $s\geq1$, so $\norm{[C_R,\eta]}\le C'''/\ln\nu$. Let $C_R^*w=\pm iw$. $\eta^2w$ contains finitely many spins, so it lies in $P$, and
+\[\pm i\norm{\eta w}^2=\ip{\eta^2w}{C_R^*w}=\ip{C_R\eta^2w}w=\ip{C_R\eta w}{\eta w}+\ip{[C_R,\eta]\eta w}w .\]
+The first term on the right is real. So $\norm{\eta w}^2\le C'''(\ln\nu)^{-1}\norm{\eta w}\norm w$. For $\nu\to\infty$ we get $w=0$.\end{proof}
+
+\begin{proposition}\label{hasT} Let $k\ge\frac38$ and $l\in I_0$. The vectors $\psi_\sn$ of (F5) have the property (E) for $C$, $C_R$, $\Pi_R$, with $e_2=0$, and the test vectors can be chosen with the charge of $\psi_\sn$.\end{proposition}
+\begin{proof} \emph{The travel time.} For $j>0$ let
+\begin{equation}\label{tR}t_R(j)=\int_R^j\omega(j'/R)^{-2}\,j'^{-7/4}\,dj' .\end{equation}
+For $j'\ge2R$ the integrand is $R^{-2k}j'^{2k-7/4}$, and $2k-\frac74\ge-1$. So $t_R(j)\to\infty$ for $j\to\infty$. \emph{This is the only place where $k\ge\frac38$ is used.} We claim that for $m\ge1$ and $j\ge R\ge1$, with constants that do not depend on $R$,
+\begin{equation}\label{symb}\abs{(j\partial_j)^mt_R}\le C_m\,j\,t_R'(j),\qquad j\,t_R'(j)\le C\,(1+t_R(j)).\end{equation}
+For $R\le j\le2R$ $j\,t_R'=\omega(j/R)^{-2}j^{-3/4}$ lies between two positive multiples of $R^{-3/4}$, and its derivatives $(j\partial_j)^m$ are at most multiples of $R^{-3/4}$, since $\omega(j/R)$ is a function of $j/R$. For $j\ge2R$ $j\,t_R'=R^{-2k}j^{2k-3/4}$, and $j\partial_j$ multiplies this by $2k-\frac34\ge0$. The derivative of $j\,t'_R$ is $(2k-\frac34)t_R'$ there, so $j\,t'_R(j)\le CR^{-3/4}+(2k-\frac34)t_R(j)$.
+
+\emph{The cut-off.} Let $h$ be a smooth function on $\R$, $h=1$ on $(-\infty,\frac14]$, $h=0$ on $[1,\infty)$, $0\le h\le1$. For $\Lambda\ge1$ put $\theta(j)=h(t_R(j)/\Lambda)$. This is a smooth function, $\theta=1$ for $j\le R$, and $\theta=0$ for large $j$. By \eqref{symb}, for $m\ge1$
+\begin{equation}\label{theta}\abs{(j\partial_j)^m\theta}\le C_m\,\frac{j\,t_R'(j)}\Lambda\,1_{\{\Lambda/4\le t_R(j)\le \Lambda\}}\le C'_m,\end{equation}
+because there $j\,t'_R\le C(1+\Lambda)\le2C\Lambda$. So the functions $\theta\phi_\sn$ form a bounded family in $S^{-7/8}$, for all $R\ge1$, $\Lambda\ge1$.
+
+\emph{The test vector.} Let
+\begin{equation}\label{v}v=\omega(s/R)^{-1}\,\cE\,\cU\,\theta\phi_\sn .\end{equation}
+$\cE$ and $\cU$ are local in $j$, and $\theta$ has bounded support. So $v$ has bounded $j$ and contains finitely many of the basis vectors, that is, $v\in P$. Since $\omega(s/R)$ is a function of the spins, and strictly positive,
+\begin{equation}\label{exact}C_Rv=\omega(s/R)\,C\,\omega(s/R)\,\omega(s/R)^{-1}\cE\,\cU\,\theta\phi_\sn=\omega(s/R)\;C\,\cE\,\cU\,\theta\phi_\sn\qquad\text{exactly}.\end{equation}
+By \eqref{sj} $1\le s/j\le2$, so $\omega(s/R)$ lies between two positive multiples of $\omega(j/R)$, with constants that do not depend on $R$.
+
+\emph{The part $s\le R$.} There $j\le R$ and $\omega=1$. $\theta=1$ for $j\le R+3r_0$, if $R\ge R_0$ is large enough, since $t_R(R+3r_0)\le CR^{-7/4}\le\frac14$. $C$ connects states with $s\le R$ only with states with $j\le s\le R+3r_0$. Hence
+\begin{equation}\label{inside}\Pi_Rv=\Pi_R\psi_\sn,\qquad\Pi_RC_Rv=\Pi_RC\psi_\sn=\Pi_RC^*\psi_\sn .\end{equation}
+
+\emph{The part $s>R$: size of $v$.} There $j>R/2$. The slices of $\cE\cU\theta\phi_\sn$ have norm $\le Cj^{-7/8}$ and vanish if $t_R>\Lambda$ in a neighbourhood of $j$. So
+\begin{equation}\label{size}\norm{(1-\Pi_R)v}^2\le C\sum_{j>R/2,\ t_R(j)\le \Lambda}\omega(j/R)^{-2}j^{-7/4}\le CR^{-3/4}+C\int_{t_R\le \Lambda,\,j\ge R}t'_R(j)\,dj+C(1+\Lambda)\le C_0\Lambda  .\end{equation}
+($j$ runs over half-integers. The summand is $t_R'(j)$ for $j\ge R$; by \eqref{symb} its values at points of distance at most one have bounded quotients, and each single value is at most $C(1+\Lambda)$.)
+
+\emph{The part $s>R$: size of $C_Rv$.} By (F3), (F4), and because $\theta\phi_\sn$ is bounded in $S^{-7/8}$,
+\[C\,\cE\,\cU\,\theta\phi_\sn=\cE\,\cU\,\mathsf C'\theta\phi_\sn+e',\qquad\norm{e'}_j\le Cj^{-5/8},\]
+since $(1-\cU\cU^\sharp)\mathsf C\,\cU$ maps $S^{-7/8}$ to $S^{-7/8+7/4-3/2}=S^{-5/8}$. Next $\mathsf C'\theta\phi_\sn=\theta\mathsf C'\phi_\sn+[\mathsf C',\theta]\phi_\sn$. The first term is bounded in $S^{-5/8}$ for $j>R/2$, by (F5). By \eqref{Cp} the commutator is
+\[[\mathsf C',\theta]\phi_\sn=j^{3/4}B_0\,(-ij\theta')\,\phi_\sn+(\mathcal R\theta-\theta\mathcal R)\phi_\sn ,\]
+and the last term is bounded in $S^{-5/8}$. So by \eqref{theta} the slices satisfy, for $j>R/2$,
+\begin{equation}\label{slice}\norm{C\,\cE\,\cU\,\theta\phi_\sn}_j\le C\,j^{-5/8}+C\,j^{-1/8}\;\frac{j\,t_R'(j)}\Lambda\;1_{\{t_R(j)\le \Lambda\}} ,\end{equation}
+where the second term is zero for $j<R$, and the indicator function may be taken over a neighbourhood of fixed size of the set. We multiply by $\omega(s/R)\le C\omega(j/R)$. The first term contributes $C\int_{R/2}^\infty j^{-5/4}dj\le CR^{-1/4}$ to $\norm{(1-\Pi_R)C_Rv}^2$. The second contributes, with $t_R'=\omega^{-2}j^{-7/4}$,
+\begin{equation}\label{tail}\frac C{\Lambda^2}\sum\omega^2\,j^{-1/4}\,j^2\,(t'_R)^2=\frac C{\Lambda^2}\sum\omega^2\,j^{7/4}\,(t_R')^2=\frac C{\Lambda^2}\sum t_R'(j)\le\frac{C(1+\Lambda)}{\Lambda^2}\le\frac{2C}\Lambda  .\end{equation}
+The norm squared of $(1-\Pi_R)C\psi_\sn$ is at most $C\int_{R/2}^\infty j^{-5/4}dj$ as well. So $e_1=(1-\Pi_R)(C_Rv-C\psi_\sn)$ satisfies \eqref{E2} with $\eps_R=R^{-1/4}$ and $e_2=0$. The charge is preserved in each step.\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}(a)] $\cJ$ commutes with $C$ and $s$, so with $C_R$ and $\Pi_R$, and $\cJ P=P$. So $\cJ\psi_\sn$ has the property (E) as well. As $\cJ$ is antiunitary and commutes with $C^*$,
+\begin{equation}\label{Jsign}\sB(\cJ\psi_\sn,\cJ\psi_\sn)=\overline{\sB(\psi_\sn,\psi_\sn)}=-i\kappa .\end{equation}
+So one of the vectors $\psi_\sn$, $\cJ\psi_\sn$ can be taken as $\Psi_+$ and the other as $\Psi_-$ in Lemma~\ref{nolimit}. The self-adjoint extensions exist by Lemma~\ref{esa}. In a sector $P^{(\sm,\chi)}$ take a vector $\psi_\sn$ of charge $\sm$ and $\psi_\sn^\chi=3^{-1/2}\sum_{i=0}^2\chi^{-i}\zeta^i\psi_\sn$. It lies in the domain of the adjoint of the restriction of $C$ to the sector and has the property (E) there, with the test vectors $3^{-1/2}\sum\chi^{-i}\zeta^iv$, since $\zeta$ commutes with $C$, $s$ and $\hat q$. By \eqref{ortho} below $\sB(\psi^\chi_\sn,\psi^\chi_\sn)=i\kappa$, and $\cJ$ maps the sector onto itself.\end{proof}
+
+\subsection{All arcs, and the graph}
+\begin{proof}[Proof of Theorem~\ref{main}(b)] $A_R$ is essentially self-adjoint by \cite[Theorem~15(a)]{L} with the weights $\omega(s_w/R)\le C(1+s_w)^{-5/8}$, where $C$ depends on $R$. Suppose that $(\bar A_{R_i}-z)^{-1}$ converges strongly. We use (F7) with the vertex $v$ of the theorem, and choose $\mathbf k$ with $\cX_{\mathbf k}\otimes\cM_{\mathbf k}\ne0$. This subspace is invariant under all $A_R$, and it is an orthogonal summand of $\cS(g_0)$. So its closure reduces $\bar A_R$, and we may work there. We have
+\[A_R=\omega(s_v/R)\,C_v\,\omega(s_v/R)\otimes1+1\otimes A'_R,\qquad C_v=b\,N(v)T_v+c\,M(v)H_v,\]
+and for each $\phi\in\cM_{\mathbf k}$ $A'_R\phi=A'\phi$ for large $R$, where $A'$ is the part of $b\,T[N]+c\,H^E[M]$ that belongs to the other vertices.
+
+\emph{Fibres.} Multiplication by polynomials in $\cos l$ maps $\cX_{\mathbf k}\otimes\cM_{\mathbf k}$ into itself and commutes with $A_R$. So multiplication by bounded measurable functions of $l$ commutes with $\bar A_R$, and the resolvents of $\bar A_R$ are decomposable: $\bar A_R=\int^\oplus\hat A_R(l)\,dl$ with self-adjoint operators $\hat A_R(l)$ in the closures of $\cX_{\mathbf k,l}\otimes\cM_{\mathbf k}$ \cite[Section~XIII.16]{RS4}. Let $F^{(1)},F^{(2)},\dots$ be a basis of $\cX_{\mathbf k}\otimes\cM_{\mathbf k}$. For each $\nu$ and almost every $l$ the operator $(\hat A_R(l)-z)^{-1}$ maps $((A_R-z)F^{(\nu)})_l$ to $F^{(\nu)}_l$. The $F_l^{(\nu)}$ span $\cX_{\mathbf k,l}\otimes\cM_{\mathbf k}$. So for almost every $l$, for all $R=R_i$, $\hat A_R(l)$ is a self-adjoint extension of
+\[A_R(l)=C_R\otimes1+1\otimes A_R'\quad\text{on }\cX_{\mathbf k,l}\otimes\cM_{\mathbf k},\]
+where $C_R$ is the operator \eqref{CR} at the arcs \eqref{sym}, with $b\,N(v)$, $c\,M(v)$ in place of $b,c$. It is not needed that $A_R(l)$ is essentially self-adjoint. As $(\bar A_{R_i}-z)^{-1}F^{(\nu)}$ converges in norm for each $\nu$, along a further subsequence $(\hat A_{R_i}(l)-z)^{-1}F^{(\nu)}_l$ converges in norm for almost every $l$ and all $\nu$. The resolvents are bounded by $\abs{\im z}^{-1}$. So they converge strongly for almost every $l$.
+
+\emph{Contradiction at $l\in I_0$.} Fix such an $l$. We apply Lemma~\ref{nolimit} to $\cD=\cX_{\mathbf k,l}\otimes\cM_{\mathbf k}$, $A=C\otimes1+1\otimes A'$, $A_R(l)$, $\hat A_R(l)$, and the projection $\Pi_R$ on $s_v\le R$. Let $e\in V_{\mathbf k}$ be a unit vector of weight zero, $\phi\in\cM_{\mathbf k}$ a unit vector, $\psi$ one of the vectors $\psi_\sn$ of charge zero, and
+\[\Psi_1=\psi\otimes e\otimes\phi,\qquad\Psi_2=\cJ\psi\otimes e\otimes\phi .\]
+Vectors $f\otimes e$ with $f\in P$ of charge zero lie in $\cX_{\mathbf k,l}$. So $\Psi_1$ is in $D(A^*)$, $A^*\Psi_1=C^*\psi\otimes e\otimes\phi+\psi\otimes e\otimes A'\phi$, and
+\[\sB(\Psi_1,\Psi_1)=\sB(\psi,\psi)+\norm\psi^2\bigl(\ip\phi{A'\phi}-\ip{A'\phi}\phi\bigr)=i\kappa,\qquad\sB(\Psi_2,\Psi_2)=-i\kappa .\]
+$\Psi_1$ has the property (E): let $v'$ be the vector of Proposition~\ref{hasT} for $\psi$, of charge zero, and $v'\otimes e\otimes\phi$ the test vector. For $R$ large, depending on $\phi$ only,
+\[A_R(l)(v'\otimes e\otimes\phi)=C_Rv'\otimes e\otimes\phi+v'\otimes e\otimes A'\phi=A^*\Psi_1+e_1+e_2,\]
+where $e_2=(1-\Pi_R)v'\otimes e\otimes A'\phi$, and $e_1$ is the sum of the error of Proposition~\ref{hasT} and of $-(1-\Pi_R)\psi\otimes e\otimes A'\phi$, whose norm squared is at most $CR^{-3/4}$. For $\Psi_2$ the vector $\cJ v'\otimes e\otimes\phi$ does the same. So Lemma~\ref{nolimit} applies, and the resolvents of $\hat A_{R_i}(l)$ do not converge strongly. This is a contradiction, since $I_0$ has positive measure.\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{groups}] (a), (b) and (d) are Lemma~\ref{weak} with Theorem~\ref{main}. (c) At fixed arcs the space of the states with $s\le S$ has finite dimension. Let $\Pi_S$ be the projection on it. Then $\Pi_SU_{R_i}(t)f\to\Pi_SG(t)f$ in norm, and
+\[\norm{(1-\Pi_S)U_{R_i}(t)f}^2=\norm f^2-\norm{\Pi_SU_{R_i}(t)f}^2\to\norm f^2-\norm{\Pi_SG(t)f}^2\ge\norm f^2-\norm{G(t)f}^2 .\qedhere\]\end{proof}
+
+\section{A solvable model, and cases where the statement must fail}\label{secModel}
+\subsection{One wave out, one wave in}
+Let $L>0$, and let $s$ be a smooth even function $\ge1$ on $(-L,L)$ with $s(x)=\bigl(\frac34(L-\abs x)\bigr)^{-4/3}$ near the two ends. There $dx=\pm s^{-7/4}ds$, so $x$ is the travel time of a motion with the law of growth of Section~\ref{secWhy}, and infinite spin is at the finite points $\pm L$. Let $C^\circ=-i\,d/dx$ on the smooth functions with compact support in $(-L,L)$. Its deficiency indices are $(1,1)$, and its extensions $C^\circ_\beta$ have the boundary condition $f(L)=e^{i\beta}f(-L)$, $0\le\beta<2\pi$.
+
+\begin{proposition}\label{model} (a) $s^{-k}C^\circ s^{-k}$ has the indices $(1,1)$ for all real $k<\frac38$, and it is essentially self-adjoint for $k\ge\frac38$.
+
+(b) Let $k\ge\frac38$ and $C^\circ_R=\omega(s/R)\,C^\circ\,\omega(s/R)$. This operator is essentially self-adjoint for each $R$, and $\exp(itC^\circ_R)$ converges weakly for $R\to\infty$ to
+\begin{equation}\label{G}(G(t)f)(x)=f(x+t)\ \text{ if }\abs{x+t}<L,\qquad(G(t)f)(x)=0\ \text{ otherwise}.\end{equation}
+So $\norm{G(t)f}^2=\int_{-L+t}^L\abs{f}^2dx$ for $0\le t\le2L$, and $G(t)=0$ for $\abs t\ge2L$: everything is lost, in both directions of time.
+
+(c) $G(t)=\frac1{2\pi}\int_0^{2\pi}\exp(itC^\circ_\beta)\,d\beta$.
+
+(d) Let $0<k<\frac38$. Then $C_R^\circ$ has the indices $(1,1)$. If for each $R$ one takes the extension with the same phase $\beta$ between the two ends, the unitary groups converge strongly to $\exp(itC^\circ_\beta)$.\end{proposition}
+\begin{proof} Let $g>0$ be a smooth even function, $y(x)=\int_0^xg^{-2}dx'$ and $(\mathcal Vf)(y(x))=g(x)f(x)$. $\mathcal V$ is unitary from $L^2(-L,L)$ to $L^2(-Y,Y)$, $Y=y(L)\le\infty$, and $\mathcal V\,gC^\circ g\,\mathcal V^{-1}=-i\,d/dy$. This operator is essentially self-adjoint if $Y=\infty$ and has the indices $(1,1)$ if $Y<\infty$. For $g=s^{-k}$ the length $Y$ is finite if and only if $\int^\infty s^{2k-7/4}ds<\infty$, that is, $k<\frac38$. This is (a), and the same integral decides for $g=\omega(s/R)$.
+
+(b) For large $R$ $\omega(s/R)=1$ for $\abs x\le L-\epsilon_R$, $\epsilon_R=\frac43R^{-3/4}$, and there $y(x)=x$. Let $f,g$ be smooth with compact support in $(-L,L)$, and $R$ so large that both supports lie in this set. Then $\mathcal Vf=f$ and $\mathcal Vg=g$ as functions of $y\in\R$. The group of $-i\,d/dy$ is the translation $F(y)\mapsto F(y+t)$. So $\ip g{\exp(itC^\circ_R)f}=\int\bar g(y)f(y+t)dy=\ip g{G(t)f}$, exactly for these $R$.
+
+(c) $(\exp(itC_\beta^\circ)f)(x)=e^{in\beta}f(x+t-2nL)$, with the integer $n$ for which $x+t-2nL$ lies in $(-L,L)$. The mean over $\beta$ is zero if $n\ne0$.
+
+(d) Now $Y_R<\infty$ and $Y_R\to L$. For $f$ as in (b) $(\exp(itC^\circ_{R,\beta})f)(x)=e^{in\beta}f(x+t-2nY_R)$ for $\abs x\le L-\epsilon_R$, which converges to $(\exp(itC^\circ_\beta)f)(x)$ for almost every $x$. All these functions are bounded by $\sup\abs f$ there and all norms are $\norm f$. So the convergence is in norm.\end{proof}
+The limit does not choose an extension, it averages over all of them. We have not proved anything like (c) for the constraint. In the model the condition $k\ge\frac38$ of Theorem~\ref{main} is exact, and the value $-\frac18$ of Theorem~\ref{weights} plays no role.
+
+\subsection{A Jacobi matrix}
+Let $J$ be the Jacobi matrix with zero diagonal and entries $a_n=(n+1)^{7/4}$ between $n$ and $n+1$, $n\ge0$. It has the indices $(1,1)$. For its extensions the number $\mu=-i\ip{e_0}{(J-i)^{-1}e_0}$ runs through a circle, Weyl's circle, which is symmetric about the real axis. The program of Section~\ref{secProg} gives, in floating point: truncations to a finite matrix of even and of odd size converge to $\mu=0.6239$ and $\mu=0.8573$, the two real points of the circle. This is the effect of the parity of a truncation described in \cite{AFLBB}. The lapse cut-off $\omega(n/R)\,a_n\,\omega((n+1)/R)$ gives $\mu=0.7468$ for $k=\frac38,\frac58,\frac78$ and large $R$. This number lies strictly inside the circle, so it belongs to no extension, as Lemma~\ref{nolimit} would lead one to expect. In two controls the statement of Theorem~\ref{main} must fail, and it does. For $k=\frac14$ the travel time is finite; the truncations of the regulated matrix at a fixed parity converge to the two values above. And for $a_n=n+1$ the matrix is essentially self-adjoint; the lapse cut-off with $k=\frac58$ converges to the right value $\mu=\ln2$. This is an illustration and not a proof.
+
+\subsection{Other cut-offs}
+\begin{proposition}\label{other} Let the arcs be fixed and let $\hat C$ be any self-adjoint extension of $C$ in the closure of $P$. There are self-adjoint operators $B_R$ of finite rank, $R=1,2,\dots$, such that $B_Rf=Cf$ for all $f\in P$ with $s\le R$ and $B_R\to\hat C$ in the strong resolvent sense.\end{proposition}
+\begin{proof} Let $g_1,g_2,\dots$ be dense in $D(\hat C)$ with the norm of the graph. Let $M_R$ be the span of $g_1,\dots,g_R$ and of all $f\in P$ with $s\le R+3r_0$. It has finite dimension and lies in $D(\hat C)$. Let $E_R$ be the projection on it and $B_R=E_R\hat CE_R$. For $f\in P$ with $s\le R$ the vector $Cf$ is in $M_R$, so $B_Rf=Cf$. And $B_Rg_i=E_R\hat Cg_i\to\hat Cg_i$ for each $i$, since $E_R\to1$ strongly. The span of the $g_i$ is a core of $\hat C$, and convergence on a core gives convergence in the strong resolvent sense \cite[Theorem~VIII.25]{RS1}.\end{proof}
+This is general operator theory and uses nothing about the constraint. Agreement with $C$ up to the spin $R$ does not exclude a unitary limit: a cut-off can reach every extension, if one builds the extension into it. The lapse builds in nothing, and it reaches none.
+
+\section{A lapse that falls off with the spins}\label{secWeights}
+\begin{proof}[Proof of Theorem~\ref{weights}(a)] \emph{Fixed arcs.} Let $g=(1+s)^{-k}$. It maps $P$ onto itself and commutes with $\hat q$, $\zeta$ and $\cJ$. Let $\psi$ be one of the vectors $\psi_\sn^\chi=3^{-1/2}\sum_i\chi^{-i}\zeta^i\psi_\sn$ in the sector $(\sm,\chi)$. By \eqref{sj} and (F5) the slices of $g^{-1}\psi$ have norm $\le Cj^{k-7/8}$ and those of $g\,C^*\psi$ norm $\le Cj^{-k-5/8}$. (The slices of $\zeta^i\psi_\sn$ are taken with the correspondingly permuted $j$.) The first are square summable for $2k-\frac74<-1$, that is $k<\frac38$, the second for $-2k-\frac54<-1$, that is $k>-\frac18$. So both vectors are in the Hilbert space. For $f\in P$
+\[\ip{gCgf}{g^{-1}\psi}=\ip{Cgf}\psi=\ip{gf}{C^*\psi}=\ip f{g\,C^*\psi}.\]
+So $g^{-1}\psi\in D((gCg)^*)$, and $(gCg)^*g^{-1}\psi=g\,C^*\psi$. Let $\sB_g$ be the boundary form of $gCg$, and $\psi'$ a second vector of this kind. Since $g$ is a number on each subspace of given $s$, and all four vectors are square integrable,
+\[\sB_g(g^{-1}\psi,g^{-1}\psi')=\ip{g^{-1}\psi}{g\,C^*\psi'}-\ip{g\,C^*\psi}{g^{-1}\psi'}=\ip\psi{C^*\psi'}-\ip{C^*\psi}{\psi'}=\sB(\psi,\psi'):\]
+the weight drops out. By \eqref{ortho} below $-i\sB_g$ is definite on the span of the $g^{-1}\psi^\chi_\sn$, where $\sn$ runs through the infinitely many values that belong to $\sm$. By (F6) one index of $gCg$ on the sector is infinite, and since $\cJ$ commutes with $gCg$ and maps the sector onto itself, both are.
+
+\emph{All arcs, and the graph.} $g_v=(1+s_v)^{-k}$ commutes with the arcs, the gauge transformations, the exchange $S_v$, which permutes the three spins, and with the operators at the other vertices, and it maps $\cX_{\mathbf k}$ onto itself. So the proofs of \cite[Proposition~17]{U} and of \cite[Theorem~1]{U} in \cite[Section~9]{U} hold with $g_vC_vg_v$ in place of $C_v$. All that they use of the operator at fixed arcs is that on the charge zero its index is infinite for one sign, the same for all $l\in I_0$. The operator of the other vertices enters there only as a symmetric operator on $\cM_{\mathbf k}$.\end{proof}
+
+\section{What the symmetries leave}\label{secSymm}
+\subsection{Symmetries at fixed arcs}
+We use the arcs \eqref{sym}, $0<l<\pi$. For $u\in SU(2)^3$ let $(R_uf)(h)=f(h_1u_1,h_2u_2,h_3u_3)$, and let $u.a$ be the arcs $u_ia_{ij}u_j^{-1}$. If $C(a)$ is the operator at the arcs $a$, then
+\begin{equation}\label{cov}R_uC(a)R_u^{-1}=C(u.a),\end{equation}
+because the loops $h_ia_{ij}h_j^{-1}$ become $h_iu_ia_{ij}u_j^{-1}h_j^{-1}$ and $R_u$ commutes with the $J_i$. We have $u.a_{\rm s}=a_{\rm s}$ for the arcs $a_{\rm s}=a_{\rm s}(l)$ of \eqref{sym} if and only if $u=(t,t,t)$ with $t=e^{i\varphi\sigma_z}$. Indeed the condition is $u_2=\tau_l^{-1}u_1\tau_l$, $u_3=\tau_l^{-1}u_2\tau_l$, $u_1=\tau_l^{-1}u_3\tau_l$. So $u_1$ commutes with $\tau_l^3=e^{il\sigma_z}\ne\pm1$, is diagonal, and all three are equal. With $w=i\sigma_y$ let
+\begin{equation}\label{maps}(\zeta f)(h_1,h_2,h_3)=f(h_2,h_3,h_1),\qquad(\varpi f)(h_1,h_2,h_3)=f(h_1w,h_3w,h_2w),\qquad\Theta f=\bar f,\qquad\cJ=\Theta\varpi .\end{equation}
+\begin{lemma}\label{symm} The maps $e^{i\vartheta\hat q}$ (these are the $R_{(t,t,t)}$), $\zeta$, $\varpi$ are unitary, $\Theta$ and $\cJ$ antiunitary. They map $P$ onto itself and commute with $s$. $e^{i\vartheta\hat q}$, $\zeta$ and $\cJ$ commute with $C$, while $\varpi$ and $\Theta$ change its sign. Moreover
+\[\varpi^2=\cJ^2=1,\qquad\varpi\hat q\varpi^{-1}=-\hat q,\quad\varpi\zeta\varpi^{-1}=\zeta^{-1},\quad\Theta\hat q\Theta=-\hat q,\quad\Theta\zeta=\zeta\Theta,\quad\Theta\varpi=\varpi\Theta .\]
+So $\cJ$ maps $P^{(\sm,\chi)}$ onto itself, and $\varpi$ and $\Theta$ map it onto $P^{(-\sm,\bar\chi)}$.\end{lemma}
+\begin{proof} $\zeta$ permutes the three loops $h_i\tau_lh_{i+1}^{-1}$ cyclically and leaves $V$ and $\eps^{ijk}$ as they are. $w\tau_lw^{-1}=\tau_l^{-1}$. So $\varpi$ turns the loop $h_1\tau_lh_2^{-1}$ into $h_1\tau_l^{-1}h_3^{-1}$, the loop from the first to the third edge, and in the same way it carries the loop $(ij)$ to the loop $(p(i)p(j))$ with $p=(2\,3)$. It carries $J_i$ to $J_{p(i)}$, and $V$ to $V$. The sign of $\eps^{ijk}$ changes. In \eqref{H} and \eqref{T} this gives $H\to-H$, so $K\to-K$, and $T\to(-1)^3T$. For $\Theta$ see (F8). $(\varpi^2f)(h)=f(hw^2)=f(-h_1,-h_2,-h_3)=(-1)^{2(j_1+j_2+j_3)}f(h)=f(h)$. $wtw^{-1}=t^{-1}$ gives $\varpi R_{(t,t,t)}\varpi^{-1}=R_{(t^{-1},t^{-1},t^{-1})}$. $\Theta$ commutes with $R_{(t,t,t)}=e^{i\vartheta\hat q}$ and is antilinear, so $\Theta\hat q\Theta=-\hat q$. The matrix $w$ is real, so $\Theta$ and $\varpi$ commute, and $\cJ^2=\varpi^2=1$. Finally $\cJ\hat q\cJ^{-1}=\hat q$ and $\cJ\zeta\cJ^{-1}=\zeta^{-1}$. For $\zeta f=\chi f$ we have $\zeta\cJ f=\cJ\zeta^{-1}f=\cJ\bar\chi f=\chi\cJ f$.\end{proof}
+
+\subsection{Proof of Theorem~\ref{sectors}}
+Let $l\in I_0$ and $\psi_\sn^\chi=3^{-1/2}\sum_{i=0}^2\chi^{-i}\zeta^i\psi_\sn$. Then $\zeta\psi_\sn^\chi=\chi\psi_\sn^\chi$, and the charge is that of $\psi_\sn$. We show
+\begin{equation}\label{ortho}\sB(\psi_\sn^\chi,\psi_{\sn'}^\chi)=i\kappa\,\delta_{\sn\sn'} .\end{equation}
+$\zeta$ commutes with $C$, so $\sB(\zeta^i\psi,\zeta^{i'}\psi')=\sB(\psi,\zeta^{i'-i}\psi')$, and by (F5) it is enough to see that $\sB(\psi_\sn,\zeta^i\psi_{\sn'})=0$ for $i=1,2$. Let $\varphi$ be a smooth function, $\varphi=1$ on $[0,1]$, $\varphi=0$ on $[2,\infty)$, and $\varphi_R=\varphi(s/R)$. For $\psi,\psi'\in D(C^*)$ the vector $\varphi_R\psi'$ is in $P$, and
+\[\sB(\psi,\psi')=\lim_{R\to\infty}\bigl(\ip\psi{\varphi_RC^*\psi'}-\ip{C^*\psi}{\varphi_R\psi'}\bigr)=-\lim_{R\to\infty}\ip\psi{[C,\varphi_R]\psi'} ,\]
+where $[C,\varphi_R]\psi'$ is computed on the spin components. This operator connects only states with $R-3r_0\le s\le2R+3r_0$, changes each spin by at most $r_0$ and has norm at most $CR^{5/4}$, by (F1). By the last statement of (F5) there is $\epsilon>0$, which depends on $x_0\in(0,1)$, such that $\psi_\sn$ lives, up to parts of norm $O(s^{-K})$ for all $K$, on states with $j_3\ge\max(j_1,j_2)+\epsilon s$: there $j_3=j-N$, and $j_1$, $j_2$ are close to $x_0j$, $(1-x_0)j$. The vector $\zeta^i\psi_{\sn'}$, $i=1,2$, lives in the same sense on states on which another spin exceeds the two others by $\epsilon s$. For large $s$ the two sets have a distance larger than $r_0$. So the scalar product is $O(R^{-K})$ for all $K$, and the limit is zero.
+
+So $-i\sB$ is definite on the span of the $\psi_\sn^\chi$ with $\sn$ of charge $\sm$, a space of infinite dimension in the sector $(\sm,\chi)$. By (F6) one index is infinite there, and $\cJ$ exchanges the solutions of $C^*\psi=i\psi$ and $C^*\psi=-i\psi$ in the sector.\qed
+
+In \cite[Theorem~15]{U} this was shown for one of the two indices for each charge, without $\zeta$. The exchange $\varpi$ alone does not give the other index, because it reverses the charge. The antiunitary map $\cJ$ does.
+
+\subsection{Proof of Theorem~\ref{count}}
+Let $\cN_\pm$ be the spaces of the solutions of $C^*\psi=\pm i\psi$ in the closure of $P$ and $\cN_\pm(\sm,\chi)$ their parts in the sectors. $\Theta$ maps $\cN_\pm(\sm,\chi)$ onto $\cN_\pm(-\sm,\bar\chi)$, and $\cJ$ maps $\cN_+(\sm,\chi)$ onto $\cN_-(\sm,\chi)$. This proves the statements on $d(\sm,\chi)$. The extensions are given by the unitary maps $W:\cN_+\to\cN_-$, with domain $D(\bar C)+\{\psi+W\psi\}$. From this formula an extension has the symmetries $e^{i\vartheta\hat q}$, $\zeta$, $\Theta$ if and only if $W$ commutes with them, and the symmetry $\varpi$ if and only if $\varpi W\varpi^{-1}=W^{-1}$ \cite[Section~14.1]{U}.
+
+\emph{Bijection with conjugations.} Let $W$ have these properties and $A=\cJ W$, an antiunitary map of $\cN_+$ onto itself. It maps each $\cN_+(\sm,\chi)$ onto itself. From $\cJ W\cJ^{-1}=\Theta W^{-1}\Theta^{-1}=W^{-1}$ we get $A^2=(\cJ W\cJ^{-1})W=1$, and $\Theta A\Theta^{-1}=A$. Conversely, let $A$ be an antiunitary map of $\cN_+$ with these three properties. Then $W=\cJ A$ is unitary from $\cN_+$ to $\cN_-$ and commutes with $\hat q$, $\zeta$ and $\Theta$. Also $\cJ W\cJ^{-1}=A\cJ^{-1}=W^{-1}$, so $\varpi W\varpi^{-1}=\Theta W^{-1}\Theta^{-1}=W^{-1}$. So the extensions with all four symmetries correspond to the families of antiunitary involutions $A_{(\sm,\chi)}$ of $\cN_+(\sm,\chi)$ with
+\begin{equation}\label{pairs}A_{(-\sm,\bar\chi)}=\Theta A_{(\sm,\chi)}\Theta^{-1} .\end{equation}
+
+\emph{Existence and number.} The only sector that is its own partner is $(0,1)$. For a pair of different sectors $A$ can be chosen freely in one of them, as complex conjugation in an orthonormal basis, and then it is fixed in the other. With $A$ also $e^{i\alpha}A$ is an antiunitary involution for every real $\alpha$, so $d(\sm,\chi)\ge1$ gives a continuum. In the sector $(0,1)$ one may take $A=\Theta$. In general $A=\Theta R$ with $R$ unitary, and the conditions say that $R$ commutes with $\Theta$ and $R^2=1$: $R$ is a real orthogonal involution of the real Hilbert space $\{\psi\in\cN_+(0,1):\Theta\psi=\psi\}$. For $d(0,1)=1$ there are two, $R=\pm1$, and for $d(0,1)\ge2$ there is a continuum, since a line in a real plane can be chosen for the reflection. There are at most continuum many extensions, as the space is separable. For $l\in I_0$ all $d(\sm,\chi)$ are infinite by Theorem~\ref{sectors}.\qed
+
+\begin{remark} If $W$ is one choice, then so is $W\exp(i\eta(\hat q))$ for every odd function $\eta:\Z\to\R$. So the freedom is not only the sign for each value of $l$ that is used in \cite[Section~14]{U}. It is there at each single $l\in I_0$. For example, one may take $\eta(\sm)=\beta\sm$ with a constant angle $\beta$; then what comes back is rotated by $\beta$ about the axis of the loop of arcs.\end{remark}
+
+\subsection{Proof of Theorem~\ref{both}}
+The closure $\fh_v$ of $D_v$ is $L^2(da)$ with values in the closure of $P$, because $D_v$ contains the products of polynomials in the arcs with functions in $P$. Let $\rho_p$, $(\rho_pf)(h)=f(h^p)$, $h^p_i=h_{p(i)}$, and $a^p_{ij}=a_{p(i)p(j)}$, so that the relabelling is $(\pi_pF)(\cdot,a)=\rho_pF(\cdot,a^p)$. One checks
+\begin{equation}\label{rho}\rho_pR_{u^p}=R_u\rho_p,\qquad(u.a)^p=u^p.a^p .\end{equation}
+
+\emph{From an extension to a family.} Let $\hat C$ commute with multiplication by functions of the arcs and have the symmetries of list (i). Then $\hat C=\int^\oplus\hat C(a)\,da$, where $\hat C(a)$ is a self-adjoint extension of $C(a)$ for almost every $a$. The gauge transformations are $F(h,a)\mapsto F(hu,u^{-1}au)$. So for each $u$ $\hat C(u.a)=R_u\hat C(a)R_u^{-1}$ for almost every $a$. Almost every $a$ has the form $u.a_{\rm s}(l)$ with $0<l<\pi$. Put $D(u,l)=R_u^{-1}\hat C(u.a_{\rm s}(l))R_u$. For each $u'$ we have $D(u'u,l)=D(u,l)$ for almost all $(u,l)$. By Fubini's theorem $D(u,l)$ does not depend on $u$ for almost all $u$, for almost every $l$. We call the constant value $\hat C^{(l)}$; it extends $C(a_{\rm s}(l))$. The torus of the elements $\mathbf t=(t,t,t)$ is a set of measure zero in $SU(2)^3$, so one more argument is needed: $u\mapsto u\mathbf t$ preserves sets of measure zero, and $u\mathbf t.a_{\rm s}=u.a_{\rm s}$, so for almost every $u$
+\[\hat C^{(l)}=D(u\mathbf t,l)=R_{\mathbf t}^{-1}D(u,l)R_{\mathbf t}=R_{\mathbf t}^{-1}\hat C^{(l)}R_{\mathbf t} .\]
+This is the symmetry $e^{i\vartheta\hat q}$. The relabelling $\pi_p$ is a symmetry with the sign $e_p$ of $p$ if and only if $\rho_p\hat C(a^p)\rho_p^{-1}=e_p\hat C(a)$ for almost every $a$. Let $a=u.a_{\rm s}$. For cyclic $p$ $a_{\rm s}^p=a_{\rm s}$, and by \eqref{rho} the left side is $R_u\rho_p\hat C^{(l)}\rho_p^{-1}R_u^{-1}$. So the condition is that $\hat C^{(l)}$ has the symmetry $\zeta$. For $p=(2\,3)$ all three arcs of $a^p_{\rm s}$ are $\tau_l^{-1}$, so $a_{\rm s}^p=(w,w,w).a_{\rm s}$, and $\rho_pR_{(w,w,w)}=\varpi$. The left side is $R_u\varpi\hat C^{(l)}\varpi^{-1}R_u^{-1}$, and the condition is the symmetry $\varpi$. $\Theta$ commutes with $R_u$, so it is a symmetry of $\hat C$ if and only if it is one of almost all $\hat C^{(l)}$.
+
+\emph{From a family to an extension.} Conversely, let $\hat C^{(l)}$ be a measurable family of extensions as in Theorem~\ref{count}. Put
+\begin{equation}\label{def}\hat C(u.a_{\rm s}(l))=R_u\hat C^{(l)}R_u^{-1} .\end{equation}
+This is well defined, because $u$ is determined up to the torus, and $R_{\mathbf t}$ commutes with $\hat C^{(l)}$. It extends $C(u.a_{\rm s})$ by \eqref{cov}. For $F\in D_v$ all $F(\cdot,a)$ are in $P$. So $\hat C=\int^\oplus\hat C(a)\,da$ is a self-adjoint extension of $C_v$. The computations above show that it has the symmetries of list (i); multiplication by functions of $\cos l$ is clear. If $c=0$, $C(-a)=C(a)$, because $T$ contains two loops. Then one chooses the family for $l<\frac\pi2$ and defines $\hat C(-a)=\hat C(a)$.
+
+\emph{Existence of measurable families.} On a basis of the countable-dimensional space $P$ the operators $C(a_{\rm s}(l))$ depend continuously on $l$. So the projections on $\cN_\pm(\sm,\chi)$ are measurable in $l$, by the Gram--Schmidt procedure as in \cite[Proposition~17]{U}. In one sector of each pair choose a measurable orthonormal basis and the conjugation that leaves it fixed, in the partner sector take \eqref{pairs}, and in $(0,1)$ take $A=\Theta$. Multiplying the conjugation of the sector $(1,1)$ by $e^{i\alpha}$ for $l\in I_0$ gives a different extension for each $\alpha\in[0,2\pi)$, by Theorem~\ref{sectors}. There are at most continuum many, since $\fh_v$ is separable.
+
+\emph{List (ii).} The exchange of \cite[Theorem~A]{L} that belongs to $p$ is
+\begin{equation}\label{exch}(S_pF)(h,a)=F(h',a'),\qquad h'_i=h_{p(i)}a_{p(i)i},\qquad a'_{ij}=a_{i\,p(i)}\,a_{p(i)p(j)}\,a_{p(j)j},\qquad a_{ii}=1 .\end{equation}
+With $v_i=a_{p(i)i}$, which depends on $a$, this is $h'=h^pv$, $a'=v^{-1}.a^p$. So $S_p$ is a relabelling followed by a gauge transformation that depends on the arcs, and the fibre of $S_p\hat CS_p^{-1}$ at $a$ is
+\[\rho_pR_v\hat C(v^{-1}.a^p)R_v^{-1}\rho_p^{-1}=\rho_p\hat C(a^p)\rho_p^{-1}=e_p\hat C(a) .\]
+In the first step we used $\hat C(u.a)=R_u\hat C(a)R_u^{-1}$ for all $u$ and almost every orbit, which holds for the operators \eqref{def}. So $\hat C$ has the symmetry $S_p$ for all three transpositions $p$, with the sign $-1$, and with $\Theta$ also $\Theta S_p$.\qed
+
+\section{What stays open}\label{secOpen}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \emph{The weights between.} For $\frac38\le k<\frac58$ we do not know whether $(1+s)^{-k}C(1+s)^{-k}$ is essentially self-adjoint. The model suggests that it is; this is a guess. The proof in \cite[Theorem~15]{L} counts all thin triangles with the order $\frac94$, while the motion that is known to reach infinity has the order $\frac74$.
+\item \emph{Changed volumes.} If the volume in $T$ is changed, with a parameter $\epsilon$, such that it vanishes on large, very thin triangles, the extension is unique \cite[Theorems~3 and~14]{L}. What happens for $\epsilon\to0$ is open. The exact cancellation \eqref{exact} is missing there.
+\item \emph{Higher valence.} For three rays at any valence \cite[Theorem~19]{U} and for the class $(2,2)$ at valence four \cite{V4} the vectors that go to infinite spin have the same exponents up to small corrections. One may expect Theorems~\ref{main}(a) and \ref{weights}(a) there; we have not written a proof. For the other vertices with independent tangents, for example the class $(4,0)$, four edges as for the corners of a tetrahedron seen from its centre, it is not even known whether the constraint is essentially self-adjoint.
+\item \emph{The limit itself.} Is the weak limit in Corollary~\ref{groups} unique, and is it a semigroup for $t\ge0$? Is it an average over extensions, as in the model? How much norm is lost, and when?
+\item \emph{A rule for the return, and its meaning.} We know no physical principle that fixes one. Whether one should ask for unitarity at all for a constraint, before the diffeomorphism constraint is imposed, is a question of interpretation that this paper does not touch.
+\item \emph{Other class angles.} The vectors $\psi_\sn$ are proved to exist for $l\in I_0$ only.
+\end{itemize}
+
+\section{The program}\label{secProg}
+The proofs of this paper are by hand. They use \cite[Propositions~7 and~9]{U}, which are proved there with interval arithmetic. The program \texttt{programs/checks.py} (Python, standard library, about one second) proves nothing. It checks with exact rational quaternions the identities of Section~\ref{secSymm}: \eqref{cov} on the loops, the action of $\zeta$ and $\varpi$ on the three loops, \eqref{rho}, and that \eqref{exch} is a relabelling followed by a gauge transformation. For sample values, in floating point, it evaluates \eqref{symb} and the sum in \eqref{tail}, the limit \eqref{G} in the model, and the numbers of the Jacobi matrix. It contains controls: wrong versions that it has to reject.
+
+\section*{Statement on the use of artificial intelligence, and status}
+AI tools were used for assistance in all parts of this work: finding and writing the proofs, the program, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The theorems have not been formalized in a proof assistant.
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0pt}
+\bibitem{AAL} E.~Alesci, M.~Assanioussi, J.~Lewandowski, Curvature operator for loop quantum gravity, Phys.\ Rev.\ D 89 (2014) 124017, arXiv:1403.3190.
+\bibitem{AL} A.~Ashtekar, J.~Lewandowski, Quantum theory of geometry II: volume operators, Adv.\ Theor.\ Math.\ Phys.\ 1 (1998) 388--429, arXiv:gr-qc/9711031.
+\bibitem{AFLBB} S.~Ashhab, F.~Fischer, D.~Lonigro, D.~Braak, D.~Burgarth, Finite-dimensional approximations of generalized squeezing, Phys.\ Rev.\ A 113 (2026) 013703, arXiv:2508.09041.
+\bibitem{ALM} M.~Assanioussi, J.~Lewandowski, I.~M\"akinen, New scalar constraint operator for loop quantum gravity, Phys.\ Rev.\ D 92 (2015) 044042, arXiv:1506.00299.
+\bibitem{U} A.~Canli, The symmetric Hamiltonian constraint of loop quantum gravity is not essentially self-adjoint: vertices of valence three, preprint, version 2.2, 26 December 2026,\\ \url{https://github.com/arhancanli/quantavane-thiemann-constraint-uniqueness}.
+\bibitem{L} A.~Canli, Self-adjoint extensions of the Lorentzian Hamiltonian constraint of loop quantum gravity, and its size at vertices of valence three, preprint, version 3.3, 26 December 2026,\\ \url{https://github.com/arhancanli/quantavane-lorentzian-constraint-extensions}.
+\bibitem{V4} A.~Canli, The symmetric Hamiltonian constraint of loop quantum gravity at vertices of valence four: four edges along a convex quadrilateral, preprint, version 1.0, 26 December 2026,\\ \url{https://github.com/arhancanli/quantavane-valence-four-constraint}.
+\bibitem{BC} M.~Bawin, S.~A.~Coon, Neutral atom and a charged wire: from elastic scattering to absorption, Phys.\ Rev.\ A 63 (2001) 034701, arXiv:quant-ph/0012039.
+\bibitem{FBL2} F.~Fischer, D.~Burgarth, D.~Lonigro, Quantum particle in the wrong box (or: the perils of finite-dimensional approximations), Quantum 10 (2026) 1985, arXiv:2412.15889.
+\bibitem{FBL} F.~Fischer, D.~Burgarth, D.~Lonigro, Essentially singular limits of Jacobi operators and applications to higher-order squeezing, arXiv:2605.21355.
+\bibitem{GMP} S.~Gielen, L.~Men\'endez-Pidal, Singularity resolution depends on the clock, Class.\ Quantum Grav.\ 37 (2020) 205018, arXiv:2005.05357.
+\bibitem{GD} M.~J.~Gotay, J.~Demaret, Quantum cosmological singularities, Phys.\ Rev.\ D 28 (1983) 2402.
+\bibitem{KP} W.~Kami\'nski, T.~Paw\l owski, The LQC evolution operator of FRW universe with positive cosmological constant, Phys.\ Rev.\ D 81 (2010) 024014, arXiv:0912.0162.
+\bibitem{LS} J.~Lewandowski, H.~Sahlmann, Symmetric scalar constraint for loop quantum gravity, Phys.\ Rev.\ D 91 (2015) 044022, arXiv:1410.5276.
+\bibitem{Nel} E.~Nelson, Feynman integrals and the Schr\"odinger equation, J.\ Math.\ Phys.\ 5 (1964) 332--343. Cited after \cite{BC}.
+\bibitem{Rad} C.~Radin, Some remarks on the evolution of a Schr\"odinger particle in an attractive $1/r^2$ potential, J.\ Math.\ Phys.\ 16 (1975) 544. Cited after \cite{BC}.
+\bibitem{RS1} M.~Reed, B.~Simon, Methods of Modern Mathematical Physics I: Functional Analysis, Academic Press 1972.
+\bibitem{RS4} M.~Reed, B.~Simon, Methods of Modern Mathematical Physics IV: Analysis of Operators, Academic Press 1978.
+\bibitem{Q1} T.~Thiemann, Quantum spin dynamics (QSD), Class.\ Quantum Grav.\ 15 (1998) 839--873, arXiv:gr-qc/9606089.
+\bibitem{Q2} T.~Thiemann, Quantum spin dynamics (QSD) II, Class.\ Quantum Grav.\ 15 (1998) 875--905, arXiv:gr-qc/9606090. Page and equation numbers are those of the arXiv version.
+\bibitem{Var} M.~Varadarajan, Quantum propagation in Smolin's weak coupling limit of 4D Euclidean gravity, arXiv:1904.02247.
+\bibitem{ZLM} C.~Zhang, J.~Lewandowski, Y.~Ma, Towards the self-adjointness of a Hamiltonian operator in loop quantum gravity, Phys.\ Rev.\ D 98 (2018) 086014, arXiv:1805.08644.
+\end{thebibliography}
+\end{document}
